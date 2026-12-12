@@ -93,7 +93,7 @@ export function Analytics() {
                     fontSize: '13px',
                     color: 'var(--color-text)',
                   }}
-                  formatter={(value: number) => [formatCurrency(value, currency), 'Spent']}
+                  formatter={(value) => [formatCurrency(Number(value), currency), 'Spent']}
                   cursor={{ fill: 'var(--color-surface-hover)' }}
                 />
                 <Bar
@@ -143,7 +143,7 @@ export function Analytics() {
                       fontSize: '12px',
                       color: 'var(--color-text)',
                     }}
-                    formatter={(value: number) => [formatCurrency(value, currency)]}
+                    formatter={(value) => [formatCurrency(Number(value), currency)]}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -238,7 +238,7 @@ export function Analytics() {
                   fontSize: '13px',
                   color: 'var(--color-text)',
                 }}
-                formatter={(value: number) => [formatCurrency(value, currency), 'Spent']}
+                formatter={(value) => [formatCurrency(Number(value), currency), 'Spent']}
               />
               <Area
                 type="monotone"

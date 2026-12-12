@@ -4,9 +4,9 @@ import {
   Smartphone, Gift, Briefcase, Music, Dumbbell, Scissors,
   Palette, GraduationCap, Baby, PawPrint, Wrench,
 } from 'lucide-react';
-import type { ComponentType } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 
-const iconMap: Record<string, ComponentType<{ size?: number; className?: string }>> = {
+const iconMap: Record<string, ComponentType<{ size?: number; className?: string; style?: CSSProperties }>> = {
   utensils: Utensils,
   car: Car,
   home: Home,

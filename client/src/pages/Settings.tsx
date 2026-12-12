@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   Moon, Sun, Plus, Trash2, Edit3, Download,
-  LogOut, AlertTriangle, Palette, X
+  LogOut, AlertTriangle
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { useUIStore } from '../stores/uiStore';

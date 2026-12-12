@@ -31,7 +31,7 @@ export function ContributionForm({ goal, onSaved, onCancel }: ContributionFormPr
       await api.addContribution(goal.id, {
         amount: amountNum,
         date,
-        note: note || null,
+        note: note || undefined,
         logAsExpense,
       });
       addToast('Contribution added!', 'success');

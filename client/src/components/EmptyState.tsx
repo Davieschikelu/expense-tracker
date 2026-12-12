@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Inbox } from 'lucide-react';
 
 interface EmptyStateProps {
@@ -23,10 +23,11 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
 
 interface SkeletonProps {
   className?: string;
+  style?: CSSProperties;
 }
 
-export function Skeleton({ className = '' }: SkeletonProps) {
-  return <div className={`skeleton ${className}`} />;
+export function Skeleton({ className = '', style }: SkeletonProps) {
+  return <div className={`skeleton ${className}`} style={style} />;
 }
 
 export function CardSkeleton() {

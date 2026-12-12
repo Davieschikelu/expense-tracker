@@ -1,4 +1,4 @@
-import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { Outlet, NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
   Receipt,
@@ -26,7 +26,6 @@ const navItems = [
 export function Layout() {
   const { sidebarOpen, setSidebarOpen } = useUIStore();
   const { logout, user } = useAuthStore();
-  const location = useLocation();
 
   return (
     <div className="flex min-h-screen bg-bg text-text antialiased">

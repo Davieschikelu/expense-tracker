@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, PiggyBank, Target, CheckCircle2, SlidersHorizontal } from 'lucide-react';
+import { Plus, PiggyBank, Target, CheckCircle2 } from 'lucide-react';
 import { api } from '../lib/api';
 import { formatCurrency } from '../lib/utils';
 import { useUIStore } from '../stores/uiStore';

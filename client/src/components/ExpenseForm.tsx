@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, DollarSign, FileText, CreditCard, Tag } from 'lucide-react';
+import { Calendar, DollarSign, FileText, CreditCard } from 'lucide-react';
 import { api } from '../lib/api';
 import { useUIStore } from '../stores/uiStore';
 import { CategoryIcon } from './CategoryIcon';

@@ -186,8 +186,8 @@ export function Dashboard() {
                     fontSize: '13px',
                     color: 'var(--color-text)',
                   }}
-                  formatter={(value: number) => [formatCurrency(value, currency), 'Spent']}
-                  labelFormatter={(label) => formatDateShort(label)}
+                  formatter={(value) => [formatCurrency(Number(value), currency), 'Spent']}
+                  labelFormatter={(label) => formatDateShort(String(label))}
                 />
                 <Area
                   type="monotone"
@@ -240,7 +240,7 @@ export function Dashboard() {
                       fontSize: '12px',
                       color: 'var(--color-text)',
                     }}
-                    formatter={(value: number) => [formatCurrency(value, currency)]}
+                    formatter={(value) => [formatCurrency(Number(value), currency)]}
                   />
                 </PieChart>
               </ResponsiveContainer>
