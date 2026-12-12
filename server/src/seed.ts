@@ -83,7 +83,9 @@ async function seed() {
     { description: 'Cloud storage', categoryIdx: 8, amount: 2.99, daysAgo: 45 },
   ];
 
-  for (const expense of sampleExpenses) {
+  // Only add sample expenses once, so the seed is safe to run on every deploy
+  const existingExpenses = await prisma.expense.count({ where: { userId: user.id } });
+  for (const expense of existingExpenses > 0 ? [] : sampleExpenses) {
     const date = new Date();
     date.setDate(date.getDate() - expense.daysAgo);
     date.setHours(12, 0, 0, 0);
@@ -100,7 +102,9 @@ async function seed() {
     });
   }
 
-  console.log(`✅ ${sampleExpenses.length} sample expenses created`);
+  console.log(existingExpenses > 0
+    ? '⏭️  Sample expenses already present, skipped'
+    : `✅ ${sampleExpenses.length} sample expenses created`);
 
   // Create sample budgets for current month
   const now = new Date();

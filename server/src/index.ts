@@ -15,8 +15,15 @@ const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(helmet());
+// Extra allowed origins (e.g. the Vercel site) come from CORS_ORIGINS, comma-separated
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  ...(process.env.CORS_ORIGINS ?? '').split(',').map(o => o.trim().replace(/\/$/, '')).filter(Boolean),
+];
+
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: allowedOrigins,
   credentials: true,
 }));
 app.use(express.json());

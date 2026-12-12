@@ -1,4 +1,3 @@
-import { Router, Response } from 'react-router-dom'; // Wait, server router!
 import { Router as ExpressRouter, Response as ExpressResponse } from 'express';
 import { z } from 'zod';
 import prisma from '../lib/prisma.js';

@@ -3,7 +3,8 @@ import jwt from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'expense-tracker-jwt-secret-change-in-production';
 
-export interface AuthRequest extends Request {
+// Route params like :id are plain strings in our routes
+export interface AuthRequest extends Request<Record<string, string>> {
   userId?: string;
 }
 
