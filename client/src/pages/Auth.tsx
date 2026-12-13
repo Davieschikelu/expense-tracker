@@ -1,13 +1,131 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Wallet, Mail, Lock, User, Eye, EyeOff } from 'lucide-react';
+import {
+  Wallet, Mail, Lock, User, Eye, EyeOff, PieChart, Target, ShieldCheck,
+} from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { useUIStore } from '../stores/uiStore';
+
+const features = [
+  { icon: PieChart, title: 'See where it goes', text: 'Spending broken down by category, day and month.' },
+  { icon: Target, title: 'Hit your goals', text: 'Set savings targets and track every contribution.' },
+  { icon: ShieldCheck, title: 'Private by default', text: 'Your data stays in your own account.' },
+];
+
+function AuthShell({ title, subtitle, children, footer }: {
+  title: string;
+  subtitle: string;
+  children: ReactNode;
+  footer: ReactNode;
+}) {
+  return (
+    <div className="min-h-screen grid lg:grid-cols-[1.05fr_1fr]">
+      {/* Brand panel */}
+      <aside className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 text-white"
+        style={{ background: 'var(--gradient-brand)' }}>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/15 blur-3xl" />
+        <div className="absolute -bottom-32 -left-20 w-[28rem] h-[28rem] rounded-full bg-black/20 blur-3xl" />
+
+        <div className="relative flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center ring-1 ring-white/30">
+            <Wallet size={22} />
+          </div>
+          <span className="text-lg font-bold tracking-tight">SpendWise</span>
+        </div>
+
+        <div className="relative max-w-md">
+          <h2 className="text-4xl font-extrabold leading-tight">
+            Know where every naira, dollar and cent goes.
+          </h2>
+          <p className="mt-4 text-white/80 text-base">
+            Track expenses, set budgets and grow your savings in one calm, simple place.
+          </p>
+
+          <ul className="mt-10 space-y-5">
+            {features.map(f => (
+              <li key={f.title} className="flex gap-4">
+                <div className="w-10 h-10 rounded-xl bg-white/15 ring-1 ring-white/25 flex items-center justify-center flex-shrink-0">
+                  <f.icon size={18} />
+                </div>
+                <div>
+                  <p className="font-semibold">{f.title}</p>
+                  <p className="text-sm text-white/75">{f.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="relative text-xs text-white/60">© {new Date().getFullYear()} SpendWise</p>
+      </aside>
+
+      {/* Form panel */}
+      <main className="flex items-center justify-center px-5 py-12">
+        <div className="w-full max-w-[400px] animate-scale-in">
+          <div className="lg:hidden flex items-center gap-3 mb-10">
+            <div className="w-10 h-10 rounded-xl brand-mark flex items-center justify-center">
+              <Wallet size={22} className="text-white" />
+            </div>
+            <span className="text-lg font-bold text-text">SpendWise</span>
+          </div>
+
+          <h1 className="text-3xl font-extrabold text-text">{title}</h1>
+          <p className="text-sm text-text-secondary mt-2 mb-8">{subtitle}</p>
+
+          {children}
+
+          <p className="text-center text-sm text-text-secondary mt-8">{footer}</p>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function PasswordInput({ value, onChange, placeholder, minLength }: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  minLength?: number;
+}) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
+      <input
+        type={show ? 'text' : 'password'}
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="input-field pl-10 pr-11"
+        required
+        minLength={minLength}
+      />
+      <button
+        type="button"
+        onClick={() => setShow(!show)}
+        className="absolute right-2 top-1/2 -translate-y-1/2 btn-ghost p-1.5"
+        aria-label={show ? 'Hide password' : 'Show password'}
+      >
+        {show ? <EyeOff size={16} /> : <Eye size={16} />}
+      </button>
+    </div>
+  );
+}
+
+function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
+  return (
+    <button type="submit" disabled={loading} className="btn btn-primary w-full btn-lg mt-2">
+      {loading ? (
+        <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+      ) : label}
+    </button>
+  );
+}
 
 export function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const { login, isLoading } = useAuthStore();
   const { addToast } = useUIStore();
   const navigate = useNavigate();
@@ -23,111 +141,38 @@ export function Login() {
     }
   };
 
-  const handleDemoLogin = async () => {
-    try {
-      await login('demo@example.com', 'demo123');
-      addToast('Logged in as demo user!', 'success');
-      navigate('/');
-    } catch (err: any) {
-      addToast(err.message || 'Demo login failed', 'error');
-    }
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--color-bg)] px-4">
-      <div className="w-full max-w-[400px] animate-scale-in">
-        {/* Logo */}
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-[var(--color-accent)] flex items-center justify-center mb-4 shadow-lg">
-            <Wallet size={28} className="text-white" />
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to continue to your dashboard."
+      footer={<>New to SpendWise?{' '}
+        <Link to="/register" className="text-accent hover:underline font-semibold">Create an account</Link></>}
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label className="input-label">Email</label>
+          <div className="relative">
+            <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
+            <input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="input-field pl-10"
+              autoComplete="email"
+              required
+            />
           </div>
-          <h1 className="text-2xl font-bold text-[var(--color-text)]">Welcome Back</h1>
-          <p className="text-sm text-[var(--color-text-secondary)] mt-1">
-            Sign in to your SpendWise account
-          </p>
         </div>
 
-        {/* Form */}
-        <div className="card p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="input-label">Email</label>
-              <div className="relative">
-                <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="input-field pl-9"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="input-label">Password</label>
-              <div className="relative">
-                <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="input-field pl-9 pr-10"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="btn btn-primary w-full btn-lg"
-            >
-              {isLoading ? (
-                <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : (
-                'Sign In'
-              )}
-            </button>
-          </form>
-
-          <div className="relative my-5">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[var(--color-border-subtle)]" />
-            </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="px-3 bg-[var(--color-surface)] text-[var(--color-text-muted)]">
-                or
-              </span>
-            </div>
-          </div>
-
-          <button
-            onClick={handleDemoLogin}
-            className="btn btn-secondary w-full"
-          >
-            <User size={16} />
-            Continue with Demo Account
-          </button>
+        <div>
+          <label className="input-label">Password</label>
+          <PasswordInput value={password} onChange={setPassword} placeholder="Your password" />
         </div>
 
-        <p className="text-center text-sm text-[var(--color-text-secondary)] mt-5">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-[var(--color-accent)] hover:underline font-medium">
-            Sign up
-          </Link>
-        </p>
-      </div>
-    </div>
+        <SubmitButton loading={isLoading} label="Sign in" />
+      </form>
+    </AuthShell>
   );
 }
 
@@ -135,7 +180,6 @@ export function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const { register, isLoading } = useAuthStore();
   const { addToast } = useUIStore();
   const navigate = useNavigate();
@@ -152,95 +196,51 @@ export function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--color-bg)] px-4">
-      <div className="w-full max-w-[400px] animate-scale-in">
-        {/* Logo */}
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-[var(--color-accent)] flex items-center justify-center mb-4 shadow-lg">
-            <Wallet size={28} className="text-white" />
+    <AuthShell
+      title="Create your account"
+      subtitle="It takes less than a minute. No card needed."
+      footer={<>Already have an account?{' '}
+        <Link to="/login" className="text-accent hover:underline font-semibold">Sign in</Link></>}
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label className="input-label">Name <span className="text-text-muted font-normal">(optional)</span></label>
+          <div className="relative">
+            <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
+            <input
+              type="text"
+              value={displayName}
+              onChange={e => setDisplayName(e.target.value)}
+              placeholder="Your name"
+              className="input-field pl-10"
+              autoComplete="name"
+            />
           </div>
-          <h1 className="text-2xl font-bold text-[var(--color-text)]">Create Account</h1>
-          <p className="text-sm text-[var(--color-text-secondary)] mt-1">
-            Start tracking your expenses today
-          </p>
         </div>
 
-        {/* Form */}
-        <div className="card p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="input-label">Name (optional)</label>
-              <div className="relative">
-                <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                <input
-                  type="text"
-                  value={displayName}
-                  onChange={e => setDisplayName(e.target.value)}
-                  placeholder="Your name"
-                  className="input-field pl-9"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="input-label">Email</label>
-              <div className="relative">
-                <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="input-field pl-9"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="input-label">Password</label>
-              <div className="relative">
-                <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder="Min. 6 characters"
-                  className="input-field pl-9 pr-10"
-                  required
-                  minLength={6}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="btn btn-primary w-full btn-lg"
-            >
-              {isLoading ? (
-                <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : (
-                'Create Account'
-              )}
-            </button>
-          </form>
+        <div>
+          <label className="input-label">Email</label>
+          <div className="relative">
+            <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
+            <input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="input-field pl-10"
+              autoComplete="email"
+              required
+            />
+          </div>
         </div>
 
-        <p className="text-center text-sm text-[var(--color-text-secondary)] mt-5">
-          Already have an account?{' '}
-          <Link to="/login" className="text-[var(--color-accent)] hover:underline font-medium">
-            Sign in
-          </Link>
-        </p>
-      </div>
-    </div>
+        <div>
+          <label className="input-label">Password</label>
+          <PasswordInput value={password} onChange={setPassword} placeholder="At least 6 characters" minLength={6} />
+        </div>
+
+        <SubmitButton loading={isLoading} label="Create account" />
+      </form>
+    </AuthShell>
   );
 }

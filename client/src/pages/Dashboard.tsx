@@ -3,11 +3,12 @@ import {
   TrendingUp, TrendingDown, Plus, Wallet, BarChart3, Receipt,
 } from 'lucide-react';
 import {
-  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   PieChart, Pie, Cell,
 } from 'recharts';
 import { api } from '../lib/api';
-import { formatCurrency, formatDateShort, formatRelativeDate } from '../lib/utils';
+import { formatCurrency, formatCompactCurrency, formatDateShort, formatRelativeDate } from '../lib/utils';
+import { Link } from 'react-router-dom';
 import { useUIStore } from '../stores/uiStore';
 import { useAuthStore } from '../stores/authStore';
 import { CategoryIcon } from '../components/CategoryIcon';
@@ -15,6 +16,13 @@ import { Modal } from '../components/Modal';
 import { ExpenseForm } from '../components/ExpenseForm';
 import { EmptyState, CardSkeleton, ChartSkeleton } from '../components/EmptyState';
 import type { DashboardStats } from '../lib/types';
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+}
 
 export function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -65,49 +73,47 @@ export function Dashboard() {
   return (
     <div className="space-y-8 pb-24 lg:pb-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4 animate-fade-in">
         <div>
-          <h1 className="text-2xl font-bold text-text">Dashboard</h1>
-          <p className="text-sm text-text-secondary mt-1">
-            Welcome back{user?.displayName ? `, ${user.displayName}` : ''}
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
+            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-text mt-1">
+            {greeting()}{user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
+          </h1>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="btn btn-primary"
+          className="btn btn-primary hidden lg:inline-flex"
         >
           <Plus size={18} />
-          <span className="hidden sm:inline">Add Expense</span>
+          <span>Add Expense</span>
         </button>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Total Spent */}
-        <div className="card">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-text-secondary">This Month</span>
-            <div className="w-10 h-10 rounded-xl bg-accent-glow flex items-center justify-center">
-              <Wallet size={20} className="text-accent" />
+        <div className="card card-hero sm:col-span-2 lg:col-span-1">
+          <div className="relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-sm font-semibold text-white/85">Spent this month</span>
+              <div className="w-10 h-10 rounded-xl bg-white/20 ring-1 ring-white/30 flex items-center justify-center">
+                <Wallet size={20} className="text-white" />
+              </div>
             </div>
-          </div>
-          <p className="text-3xl font-bold font-mono text-text">
-            {formatCurrency(stats?.currentMonth.total || 0, currency)}
-          </p>
-          <div className="flex items-center gap-1.5 mt-3">
-            {changeIsPositive ? (
-              <TrendingUp size={14} className="text-danger" />
-            ) : (
-              <TrendingDown size={14} className="text-accent" />
-            )}
-            <span
-              className={`text-xs font-semibold ${
-                changeIsPositive ? 'text-danger' : 'text-accent'
-              }`}
-            >
-              {Math.abs(stats?.currentMonth.percentChange || 0)}%
-            </span>
-            <span className="text-xs text-text-muted">vs last month</span>
+            <p className="text-4xl font-extrabold font-mono text-white">
+              {formatCurrency(stats?.currentMonth.total || 0, currency)}
+            </p>
+            <div className="inline-flex items-center gap-1.5 mt-4 px-2.5 py-1 rounded-full bg-black/20 text-white">
+              {changeIsPositive ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+              <span className="text-xs font-bold">
+                {Math.abs(stats?.currentMonth.percentChange || 0)}%
+              </span>
+              <span className="text-xs text-white/80">
+                {changeIsPositive ? 'more' : 'less'} than last month
+              </span>
+            </div>
           </div>
         </div>
 
@@ -154,10 +160,15 @@ export function Dashboard() {
               <AreaChart data={stats.dailyTrend}>
                 <defs>
                   <linearGradient id="colorAmount" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#10B981" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity={0} />
+                  </linearGradient>
+                  <linearGradient id="strokeAmount" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#10B981" />
+                    <stop offset="100%" stopColor="#6366F1" />
                   </linearGradient>
                 </defs>
+                <CartesianGrid vertical={false} stroke="var(--color-border-subtle)" strokeDasharray="4 4" />
                 <XAxis
                   dataKey="date"
                   tickFormatter={(val) => {
@@ -175,8 +186,8 @@ export function Dashboard() {
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(val) => `$${val}`}
-                  width={50}
+                  tickFormatter={(val) => formatCompactCurrency(Number(val), currency)}
+                  width={56}
                 />
                 <Tooltip
                   contentStyle={{
@@ -192,9 +203,10 @@ export function Dashboard() {
                 <Area
                   type="monotone"
                   dataKey="amount"
-                  stroke="#10B981"
-                  strokeWidth={2}
+                  stroke="url(#strokeAmount)"
+                  strokeWidth={2.5}
                   fill="url(#colorAmount)"
+                  activeDot={{ r: 5, strokeWidth: 0, fill: '#10B981' }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -275,9 +287,9 @@ export function Dashboard() {
       <div className="card card-flush">
         <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-border-subtle">
           <h3 className="text-base font-semibold text-text">Recent Transactions</h3>
-          <a href="/transactions" className="text-xs font-medium text-accent hover:underline">
+          <Link to="/transactions" className="text-xs font-semibold text-accent hover:underline">
             View all
-          </a>
+          </Link>
         </div>
         {stats?.recentTransactions && stats.recentTransactions.length > 0 ? (
           <div className="divide-y divide-border-subtle">

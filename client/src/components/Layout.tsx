@@ -30,15 +30,15 @@ export function Layout() {
   return (
     <div className="flex min-h-screen bg-bg text-text antialiased">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 min-w-64 border-r border-border-subtle bg-surface sticky top-0 h-screen z-30 flex-shrink-0">
+      <aside className="hidden lg:flex flex-col w-64 min-w-64 border-r border-border-subtle bg-surface/80 backdrop-blur-xl sticky top-0 h-screen z-30 flex-shrink-0">
         {/* Logo */}
         <div className="flex items-center gap-3 px-6 py-5 border-b border-border-subtle flex-shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-accent flex items-center justify-center shadow-sm">
+          <div className="w-9 h-9 rounded-xl brand-mark flex items-center justify-center">
             <Wallet size={20} className="text-white" />
           </div>
           <div>
             <h1 className="text-base font-semibold text-text leading-tight">SpendWise</h1>
-            <p className="text-xs text-text-muted">Expense Tracker</p>
+            <p className="text-xs text-text-muted">Money, made clear</p>
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export function Layout() {
                   to={item.to}
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${isActive
-                      ? 'bg-accent-glow text-accent font-semibold'
+                      ? 'bg-accent-glow text-accent font-semibold shadow-[inset_3px_0_0_var(--color-accent)]'
                       : 'text-text-secondary hover:bg-surface-2 hover:text-text'
                     }`
                   }
@@ -65,13 +65,13 @@ export function Layout() {
         </nav>
 
         {/* Bottom section (Pinned to bottom) */}
-        <div className="p-6 border-t border-border-subtle flex-shrink-0 bg-surface">
+        <div className="p-4 border-t border-border-subtle flex-shrink-0">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs text-text-muted">Theme</span>
             <ThemeToggle />
           </div>
           <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-2">
-            <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-white text-xs font-bold shadow-sm flex-shrink-0">
+            <div className="w-8 h-8 rounded-full brand-mark flex items-center justify-center text-white text-xs font-bold shadow-sm flex-shrink-0">
               {user?.displayName?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || '?'}
             </div>
             <div className="flex-1 min-w-0">
@@ -103,7 +103,7 @@ export function Layout() {
       >
         <div className="flex items-center justify-between px-5 py-5 border-b border-border-subtle">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg brand-mark flex items-center justify-center">
               <Wallet size={18} className="text-white" />
             </div>
             <span className="font-semibold text-text">SpendWise</span>
@@ -121,7 +121,7 @@ export function Layout() {
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${isActive
-                      ? 'bg-accent-glow text-accent font-semibold'
+                      ? 'bg-accent-glow text-accent font-semibold shadow-[inset_3px_0_0_var(--color-accent)]'
                       : 'text-text-secondary hover:bg-surface-2'
                     }`
                   }
@@ -139,7 +139,7 @@ export function Layout() {
             <ThemeToggle />
           </div>
           <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-2">
-            <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-white text-xs font-bold shadow-sm flex-shrink-0">
+            <div className="w-8 h-8 rounded-full brand-mark flex items-center justify-center text-white text-xs font-bold shadow-sm flex-shrink-0">
               {user?.displayName?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || '?'}
             </div>
             <div className="flex-1 min-w-0">
@@ -163,7 +163,7 @@ export function Layout() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg brand-mark flex items-center justify-center">
               <Wallet size={14} className="text-white" />
             </div>
             <span className="font-semibold text-sm text-text">SpendWise</span>

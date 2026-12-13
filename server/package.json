@@ -8,7 +8,7 @@
     "build": "prisma generate && tsc",
     "start": "node dist/index.js",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx src/seed.ts",
+    "db:seed": "tsx src/seed.ts --sample",
     "db:studio": "prisma studio",
     "db:deploy": "prisma migrate deploy",
     "db:seed:prod": "node dist/seed.js"

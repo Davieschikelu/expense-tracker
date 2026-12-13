@@ -14,8 +14,7 @@
 1. Sign up at https://render.com with GitHub.
 2. **New → Blueprint**, pick this repository. Render reads `render.yaml`.
 3. When asked for `DATABASE_URL`, paste the Neon connection string.
-4. Click **Apply**. On every start the service runs the database migrations and
-   creates the demo account (`demo@example.com` / `demo123`) if it is missing.
+4. Click **Apply**. On every start the service runs the database migrations.
 5. When it's live, open `https://<your-service>.onrender.com/api/health`. It should
    show `{"status":"ok", ...}`.
 
@@ -39,6 +38,6 @@ The database is now Postgres, so `server/.env` needs a Postgres `DATABASE_URL`
 ```
 cd server
 npx prisma migrate deploy
-npm run db:seed
+npm run db:seed   # optional: sample account alex@spendwise.local / sample123
 npm run dev
 ```

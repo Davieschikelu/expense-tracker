@@ -1,18 +1,24 @@
 import prisma from './lib/prisma.js';
 import bcrypt from 'bcryptjs';
 
+// Local development only: creates a sample account with example data.
+// It does nothing unless run with --sample (`npm run db:seed`), so production never gets it.
 async function seed() {
-  console.log('🌱 Seeding database...');
+  if (!process.argv.includes('--sample')) {
+    console.log('ℹ️  No sample data created (run with --sample for local development).');
+    return;
+  }
 
-  // Create a demo user
-  const passwordHash = await bcrypt.hash('demo123', 12);
+  console.log('🌱 Seeding local sample data...');
+
+  const passwordHash = await bcrypt.hash('sample123', 12);
   const user = await prisma.user.upsert({
-    where: { email: 'demo@example.com' },
+    where: { email: 'alex@spendwise.local' },
     update: {},
     create: {
-      email: 'demo@example.com',
+      email: 'alex@spendwise.local',
       passwordHash,
-      displayName: 'Demo User',
+      displayName: 'Alex',
       currency: 'USD',
     },
   });
