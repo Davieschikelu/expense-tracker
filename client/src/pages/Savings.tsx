@@ -98,7 +98,7 @@ export function Savings() {
   }
 
   return (
-    <div className="space-y-8 pb-24 lg:pb-8">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>

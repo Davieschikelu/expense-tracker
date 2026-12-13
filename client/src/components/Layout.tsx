@@ -172,26 +172,30 @@ export function Layout() {
         </header>
 
         {/* Page Content */}
-        <div className="flex-1 p-4 md:p-6 lg:p-8 w-full max-w-7xl mx-auto">
+        <div className="flex-1 p-4 pb-28 md:p-6 md:pb-28 lg:p-8 w-full max-w-7xl mx-auto">
           <Outlet />
         </div>
 
         {/* Mobile bottom nav */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-20 glass border-t border-border-subtle">
-          <div className="flex items-center justify-around py-2">
+        <nav
+          className="lg:hidden fixed inset-x-3 z-30 floating-nav rounded-[26px]"
+          style={{ bottom: 'calc(12px + env(safe-area-inset-bottom))' }}
+        >
+          <div className="flex items-center justify-between gap-1 p-1.5">
             {navItems.map(item => (
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === '/'}
                 className={({ isActive }) =>
-                  `flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-colors ${isActive
-                    ? 'text-accent'
-                    : 'text-text-muted'
+                  `flex-1 flex flex-col items-center gap-0.5 py-2 rounded-[20px] transition-all duration-200 ${isActive
+                    ? 'bg-accent-glow text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]'
+                    : 'text-text-muted active:scale-95'
                   }`
                 }
               >
                 <item.icon size={20} />
-                <span className="text-[10px] font-medium">{item.label}</span>
+                <span className="text-[10px] font-semibold">{item.label}</span>
               </NavLink>
             ))}
           </div>

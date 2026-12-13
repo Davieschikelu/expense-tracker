@@ -71,7 +71,7 @@ export function Dashboard() {
   const changeIsPositive = (stats?.currentMonth.percentChange || 0) > 0;
 
   return (
-    <div className="space-y-8 pb-24 lg:pb-8">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 animate-fade-in">
         <div>
@@ -335,7 +335,7 @@ export function Dashboard() {
       {/* FAB for mobile */}
       <button
         onClick={() => setShowAddModal(true)}
-        className="lg:hidden fixed right-6 bottom-20 w-14 h-14 rounded-full bg-accent text-white shadow-lg flex items-center justify-center animate-pulse-glow z-30 hover:bg-accent-hover active:scale-95 transition-transform"
+        className="lg:hidden fixed right-5 bottom-[calc(96px+env(safe-area-inset-bottom))] w-14 h-14 rounded-full brand-mark text-white flex items-center justify-center animate-pulse-glow z-30 hover:bg-accent-hover active:scale-95 transition-transform"
         aria-label="Add expense"
       >
         <Plus size={24} />

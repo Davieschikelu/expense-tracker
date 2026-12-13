@@ -47,7 +47,7 @@ export function Analytics() {
   }
 
   return (
-    <div className="space-y-8 pb-24 lg:pb-8">
+    <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-text">Analytics</h1>
         <p className="text-sm text-text-secondary mt-1">
